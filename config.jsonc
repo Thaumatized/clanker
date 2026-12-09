@@ -19,6 +19,10 @@
         "name": "VladimirGav/gemma4-26b-16GB-VRAM-Uncensored",
         "toolCalls": true,
       },
+      {
+        "name": "ourodax/qwen3.8-27b-uncensored",
+        "toolCalls": true,
+      },
     ],
     "censored": [
       {
@@ -35,6 +39,10 @@
       },
       {
         "name": "gemma4:26b",
+        "toolCalls": true,
+      },
+      {
+        "name": "qwen3.8:27b",
         "toolCalls": true,
       },
     ],
