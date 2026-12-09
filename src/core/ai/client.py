@@ -29,7 +29,7 @@ You do not prepend your responses with userid or username. This is handled by ex
             print(f"Initial message count: {len(messages)}")
             
             while True:
-                response = await self.client.chat(model=model['name'], messages=messages, tools=toolConfigurations if model['toolCalls'] else None)
+                response = await self.client.chat(model=model['name'], messages=messages, tools=toolConfigurations if model['toolCalls'] else None, think=False)
 
                 bot_message = response['message']
                 
