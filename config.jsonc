@@ -2,48 +2,40 @@
   "max_retries": 5,
   "models":
   {
-    "default": "gemma4:e4b",
+    "default": "unsloth/gemma-4-E4B-it-qat-GGUF:Q4_K_XL",
     "uncensored":[
       {
-        "name": "llama2-uncensored",
-        "toolCalls": false,
-      },
-      {
-        "name": "joe-speedboat/Gemma-4-Uncensored-HauhauCS-Aggressive:e4b",
+        "name": "HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive:Q4_K_P",
         "toolCalls": true,
       },
       {
-        "name": "maxwellb/gemma4-12b-it-oym:latest",
+        "name": "HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced:Q4_K_M",
         "toolCalls": true,
       },
       {
-        "name": "VladimirGav/gemma4-26b-16GB-VRAM-Uncensored",
+        "name": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced:Q4_K_M",
         "toolCalls": true,
       },
       {
-        "name": "ourodax/qwen3.8-27b-uncensored",
+        "name": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF:IQ4_XS",
         "toolCalls": true,
       },
     ],
     "censored": [
       {
-        "name": "llama2:7b",
-        "toolCalls": false,
-      },
-      {
-        "name": "gemma4:e4b",
+        "name": "unsloth/gemma-4-E4B-it-qat-GGUF:Q4_K_XL",
         "toolCalls": true,
       },
       {
-        "name": "gemma4:12b",
+        "name": "unsloth/gemma-4-12B-it-qat-GGUF:Q4_K_XL",
         "toolCalls": true,
       },
       {
-        "name": "gemma4:26b",
+        "name": "unsloth/gemma-4-26B-A4B-it-GGUF:Q4_K_XL",
         "toolCalls": true,
       },
       {
-        "name": "qwen3.8:27b",
+        "name": "unsloth/Qwen3.8-27B-GGUF:Q4_K_M",
         "toolCalls": true,
       },
     ],

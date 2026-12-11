@@ -1,10 +1,10 @@
 # Clanker Discord Bot
 
-Clanker is a sophisticated Discord bot designed to interact with users using advanced LLM capabilities (via Ollama). It features customizable personality, history management, and dynamic response generation.
+Clanker is a sophisticated Discord bot designed to interact with users using advanced LLM capabilities (via llama.cpp (llama server)). It features customizable personality, history management, and dynamic response generation.
 
 ## Features
 
-* **Local LLM Integration:** Connects to local LLMs via Ollama.
+* **Local LLM Integration:** Connects to local LLMs via llama.cpp (llama server).
 * **Custom Personality:** Easily define the bot's persona using a profile jsonc file
 * **History Management:** Tracks conversation history to maintain context.
 * **Dynamic Status:** Commands to enable/disable the bot in specific channels or guilds.
@@ -15,9 +15,9 @@ Clanker is a sophisticated Discord bot designed to interact with users using adv
 Before running Clanker, ensure you have the following installed:
 
 1. **Python 3.8+**
-1. **Ollama:** The local LLM server must be running and accessible.
-1. **Python venv**
-1. **Required Python Libraries:**
+2. **Llama.cpp Server:** The `llama server` must be running and accessible.
+3. **Python venv**
+4. **Required Python Libraries:**
 
 ```bash
 python3 -m venv venv
@@ -41,7 +41,6 @@ Create a file named `secrets.jsonc` in the root directory of your project and ad
   },
 }
 ```
-
 
 ### 2. Profile Configuration (`clanker.jsonc`)
 
@@ -87,15 +86,19 @@ Clanker uses Discord Slash Commands for management.
 
 ## Troubleshooting
 
-*   **"Ollama Error"**: Ensure the Ollama service is running locally and that the models listed in `clanker.py` are pulled (`ollama pull <model_name>`).
+*   **"Llama.cpp Error"**: Ensure the `llama server` is running locally and that the models listed in `clanker.py` are accessible.
 *   **Permissions**: The bot must have read/write permissions in the target channels.
 *   **Token**: Verify that the token in `clanker.jsonc` is correct and belongs to a bot with necessary permissions.
 
+you can use this command to see the exact ID llama.cpp expects for a model. These need to be exact for cofnig.jsonc.
+
+> curl http://127.0.0.1:9931/v1/models | python3 -m json.tool  
+
 ## Vibecoding
 
-Claude code set to use local models trough ollama. launch ollama, then launch claude code
-> ollama  
-> claude  
+Claude code set to use local models through llama.cpp. Launch llama server, then launch claude code.
+> llama server
+> claude
 
 You can also monitor your VRAM usage with  
-> watch -n 1 'rocm-smi && ollama ps'  
+> watch -n 1 'rocm-smi'  

@@ -1,15 +1,15 @@
 import discord
 from discord.ext import commands
-from core.ai.client import OllamaClient
-from bot.utils import chunk_text_with_smart_breaks, get_channel_history, discord_history_to_ollama
+from core.ai.client import LlamaCppClient
+from bot.utils import chunk_text_with_smart_breaks, get_channel_history, discord_history_to_messages
 from core.db.manager import get_bot_to_bot, is_channel_enabled, get_model
 
 # Use a Cog to encapsulate all bot functionality (events and commands)
 class EventHandlers(commands.Cog):
-    def __init__(self, bot, ollama_client):
+    def __init__(self, bot, ai_client):
         self.bot = bot
         # Initialize the AI client instance here
-        self.ollama_client = ollama_client
+        self.ai_client = ai_client
 
     @commands.Cog.listener()
     async def on_ready(self):
@@ -31,7 +31,7 @@ class EventHandlers(commands.Cog):
         # Check for self-messages or empty content
         if message.author == self.bot.user or not message.content.strip():
             return
-        
+
         if get_bot_to_bot(message.channel.id):
             # Only respond to bots
             if not message.author.bot:
@@ -44,17 +44,17 @@ class EventHandlers(commands.Cog):
         # Check if channel is enabled
         if not is_channel_enabled(message.channel.id):
             return
-        
+
         print(f"Responding to message: {message.content}")
 
         channel = message.channel
         async with channel.typing():
             try:
-                discord_message_history = await get_channel_history(channel, message.id)
+                messages = await get_channel_history(channel, message.id)
 
-                ollama_message_history = discord_history_to_ollama(discord_message_history, self.bot.user.id)
+                messages = discord_history_to_messages(messages, self.bot.user.id)
 
-                response = await self.ollama_client.generate(message_history=ollama_message_history, message=message, model=get_model(message.channel.id))
+                response = await self.ai_client.generate(message_history=messages, message=message, model=get_model(message.channel.id))
 
                 print(f"Response: {response}")
 

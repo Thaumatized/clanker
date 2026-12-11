@@ -105,5 +105,5 @@ def format_discord_message_to_ollama(msg: discord.message, bot_id: int):
             'content': f"<{msg.author.id}> {msg.author.display_name}: {msg.content}"
         }
     
-def discord_history_to_ollama(discord_history: list, bot_id: int):
+def discord_history_to_messages(discord_history: list, bot_id: int):
     return list(map(lambda msg: format_discord_message_to_ollama(msg, bot_id), discord_history))

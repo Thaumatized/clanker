@@ -93,10 +93,24 @@ def get_model(channel_id: int) -> dict:
     row = cursor.fetchone()
     conn.close()
     modelname = row['model_name'] if row else CONFIG['base']['models']['default']
+
     AVAILABLE_MODELS = CONFIG['base']['models']['censored']
+
     for model in AVAILABLE_MODELS:
         if model['name'] == modelname:
             return model
+
+    print(f"⚠️ Warning: Model '{modelname}' not found in censored list. Falling back to default model dictionary.")
+
+    # Fallback: Find the dictionary that matches the default model name
+    default_name = CONFIG['base']['models']['default']
+    for model in AVAILABLE_MODELS:
+        if model['name'] == default_name:
+            return model
+
+    # If even the default isn't in censored, this is a config error, but we'll return a dummy dict to prevent crashes
+    print(f"❌ CRITICAL: Default model '{default_name}' not found in 'censored' list in config.jsonc! Returning dummy configuration.")
+    return {"name": default_name, "toolCalls": True}
 
 def set_model(channel_id: int, model: dict):
     conn = get_profile_db_connection()

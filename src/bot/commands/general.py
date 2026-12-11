@@ -3,7 +3,6 @@ import discord
 from discord.ext import commands
 from core.db.manager import set_history_length, get_history_length, set_channel_enabled, set_whack, set_bot_to_bot, get_bot_to_bot, set_model, get_model
 from config import get_gif_url, CONFIG
-from core.ai.client import OllamaClient # Import the client
 
 # Global model state management remains here for now:
 CURRENT_MODEL = None # This should be initialized by srcold/config.py, but kept for context
@@ -11,7 +10,7 @@ CURRENT_MODEL = None # This should be initialized by srcold/config.py, but kept 
 class GeneralCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        
+
     @app_commands.command(name='history-length', description='Set Clankers chat history window')
     async def history_length(self, interaction, count: int = None):
         if count is not None:
@@ -99,5 +98,5 @@ class GeneralCommands(commands.Cog):
         else:
             status_message = "🚫 Clanker is now configured to only respond to human users (Human-Only Mode)."
             gif_link = get_gif_url("botToBotDisable")
-            
+
         await interaction.response.send_message(f"{status_message}\n{gif_link}", ephemeral=False)

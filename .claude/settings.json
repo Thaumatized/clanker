@@ -1,8 +1,8 @@
 {
-  "model": "gemma4-12b-claude",
+  "model": "unsloth/gemma-4-12B-it-qat-GGUF:Q4_K_XL",
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:11434",
-    "ANTHROPIC_AUTH_TOKEN": "ollama",
+    "ANTHROPIC_BASE_URL": "http://localhost:9931",
+    "ANTHROPIC_AUTH_TOKEN": "local",
     "ANTHROPIC_API_KEY": "",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
