@@ -96,3 +96,6 @@ Clanker uses Discord Slash Commands for management.
 Claude code set to use local models trough ollama. launch ollama, then launch claude code
 > ollama  
 > claude  
+
+You can also monitor your VRAM usage with  
+> watch -n 1 'rocm-smi && ollama ps'  
