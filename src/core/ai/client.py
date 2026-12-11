@@ -1,7 +1,7 @@
 import discord
 from ollama import AsyncClient
 # Prompt management for the AI system.
-from config import get_personality
+from config import get_personality, get_config
 from ..tools.tool_router import toolConfigurations, route_tool_calls
 
 
@@ -22,13 +22,17 @@ You do not prepend your responses with userid or username. This is handled by ex
 
     async def generate(self, message_history: list, message: discord.message, model: dict) -> str:
     
-        try:
-            print(f"--- Ollama Call Start ---")
 
-            messages = [{'role': 'system', 'content': self.system_prompt}] + message_history
+        messages = [{'role': 'system', 'content': self.system_prompt}] + message_history
+
+        retry_count = 0
+        max_retries = get_config("max_retries") or 5
+        while True:
+
+            print(f"--- Ollama Call Start ---")
             print(f"Initial message count: {len(messages)}")
             
-            while True:
+            try:
                 response = await self.client.chat(model=model['name'], messages=messages, tools=toolConfigurations if model['toolCalls'] else None, think=False)
 
                 bot_message = response['message']
@@ -53,6 +57,9 @@ You do not prepend your responses with userid or username. This is handled by ex
                     print(f"   Response: {bot_message['content']}")
                     return bot_message['content']
                     break # Exit the while loop
-        except Exception as e:
-            print(f"Ollama Error: {e}")
-            return "I'm having trouble connecting to my brain right now. Try again later."
+            except Exception as e:
+                retry_count += 1
+                print(f"Ollama Error ({retry_count}/{max_retries}): {e}")
+                if retry_count < max_retries:
+                    continue
+                return "I'm having trouble connecting to my brain right now. Try again later."
