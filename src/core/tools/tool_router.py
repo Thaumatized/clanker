@@ -4,8 +4,9 @@ import discord
 from .time import get_datetime, get_datetime_config
 from .user import get_user_info, get_user_info_config
 from .reminder import set_reminder, set_reminder_config
+from .calculator import calculate, calculate_config
 
-toolConfigurations = [get_datetime_config, get_user_info_config, set_reminder_config]
+toolConfigurations = [get_datetime_config, get_user_info_config, set_reminder_config, calculate_config]
 
 
 async def route_tool_calls(bot: discord.client, message: discord.message, tool_calls: list) -> str:
@@ -62,6 +63,15 @@ async def route_tool_calls(bot: discord.client, message: discord.message, tool_c
                     results.append({"role": "tool", "name": tool_name, "content": "ERROR: Missing 'time' argument for set_reminder."})
                 else:
                     results.append({"role": "tool", "name": tool_name, "content": "ERROR: Missing 'time' and 'content' arguments for set_reminder."})
+            elif tool_name == "calculate":
+                expression = args.get("expression")
+                if expression:
+                    result = calculate(expression)
+                    results.append({"role": "tool", "name": tool_name, "content": result})
+                else:
+                    results.append({"role": "tool", "name": tool_name, "content": "ERROR: Missing 'expression' argument for calculate."})
+
+
 
             else:
                 results.append({"role": "tool", "name": tool_name, "content": f"ERROR: Unknown tool: {tool_name}"})
